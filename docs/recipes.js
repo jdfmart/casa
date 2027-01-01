@@ -290,6 +290,27 @@ const Recipes = (() => {
       paste, message);
   }
 
+  /** Lista das categorias existentes; "Nova categoria…" abre um campo para escrever outra. */
+  function categoryField(current) {
+    const NEW = '+';
+    const names = categoryNames().sort((a, b) => a.localeCompare(b, 'pt'));
+    const value = sameCategory(current || '');
+    const known = !value || names.includes(value);
+    // O campo de texto guarda sempre o valor; a lista só o preenche.
+    const text = el('input', { id: 'f-categoria', name: 'categoria', autocomplete: 'off', placeholder: 'Nome da nova categoria', 'aria-label': 'Nome da nova categoria' });
+    text.value = value;
+    text.hidden = known;
+    const select = el('select', { id: 's-categoria', oninput: () => {
+      const isNew = select.value === NEW;
+      text.value = isNew ? '' : select.value;
+      text.hidden = !isNew;
+      if (isNew) text.focus();
+    } }, ...[['', 'Sem categoria'], ...names.map((name) => [name, name]), [NEW, 'Nova categoria…']]
+      .map(([option, label]) => el('option', { value: option }, label)));
+    select.value = known ? value : NEW;
+    return el('div', { class: 'field categoria' }, el('label', { for: 's-categoria' }, 'Categoria'), select, text);
+  }
+
   function formView(recipe) {
     const key = recipe ? recipe.id : 'nova';
     const saved = recipe
@@ -398,10 +419,10 @@ const Recipes = (() => {
         ...(draft.undo ? [el('button', { type: 'button', onclick: draft.undo }, 'Anular importação')] : []))] : []),
       el('div', { class: 'fields' },
         field('nome', 'Nome'),
-        field('categoria', 'Categoria', { list: 'categories' }),
+        categoryField(start.categoria),
         field('porcoes', 'Pessoas', { type: 'number', min: '1', max: String(MAX_SERVINGS), inputmode: 'numeric' }),
         field('tempo_min', 'Minutos (opcional)', { type: 'number', min: '1', inputmode: 'numeric' })),
-      options('categories', categoryNames()), options('units', UNITS.map((pair) => pair[0])),
+      options('units', UNITS.map((pair) => pair[0])),
       el('h2', {}, 'Ingredientes'),
       el('p', {}, 'Para "sal a gosto", deixa a quantidade vazia. Podes colar uma lista inteira no nome do ingrediente.'),
       ingredients.rows, ingredients.more,

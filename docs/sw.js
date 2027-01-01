@@ -1,5 +1,5 @@
 // Permite abrir a aplicação sem internet. Com internet, usa sempre a versão mais recente.
-const CACHE = 'casa-v7';
+const CACHE = 'casa-v8';
 const FILES = ['./', 'index.html', 'styles.css', 'theme.js', 'store.js', 'home.js', 'recipes.js', 'lists.js', 'planner.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {

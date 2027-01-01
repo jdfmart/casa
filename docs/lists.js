@@ -94,7 +94,7 @@ const Lists = (() => {
   /** Botões que preenchem a data com um clique. */
   function dateShortcuts(form, field) {
     return el('div', { class: 'shortcuts', role: 'group', 'aria-label': 'Datas rápidas' },
-      ...[['3 dias', 3], ['1 semana', 7], ['2 semanas', 14]].map(([name, days]) => el('button', {
+      ...[...(field === 'prazo' ? [['1 dia', 1]] : []), ['3 dias', 3], ['1 semana', 7], ['2 semanas', 14]].map(([name, days]) => el('button', {
         type: 'button', onclick: () => { form().elements[field].value = inDays(days); },
       }, name)));
   }

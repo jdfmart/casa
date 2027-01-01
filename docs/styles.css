@@ -170,7 +170,7 @@ textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--muted); bo
   .tools { max-width: 40rem; }
   .detail { grid-template-columns: minmax(20rem, 2fr) 3fr; gap: 48px; align-items: start; }
   .detail .tile { padding: 20px; }
-  .fields { grid-template-columns: 2fr 1fr 1fr; }
+  .fields { grid-template-columns: 2fr 1fr 1fr; align-items: start; }
   .field.nome { grid-column: 1 / -1; }
   .field.categoria { grid-column: auto; }
   .ingredient-rows .line { grid-template-columns: 5rem 11rem minmax(0, 1fr) auto; padding-bottom: 0; border: 0; }
@@ -198,8 +198,8 @@ textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--muted); bo
 .add.validades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .add.validades .primary { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; }
 .add.validades .shortcuts { grid-row: 3; }
-.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
-.shortcuts button { padding: 8px 14px; border-color: transparent; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 6px; }
+.shortcuts button { padding: 8px 9px; border-color: transparent; }
 input[type="date"] { appearance: none; }
 input[type="date"], select { min-width: 0; }
 .add .field.nome { grid-column: auto; }
