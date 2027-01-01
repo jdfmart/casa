@@ -34,4 +34,4 @@ Colar o código novo e escolher **Implementar > Gerir implementações > Editar 
 
 ## Importar receitas
 
-O formato está em `formato-receitas.md`.
+O formato está em `docs/formato-receitas.txt`.

@@ -70,7 +70,7 @@ const Recipes = (() => {
   // ---------- Importação de texto ----------
 
   /**
-   * Lê uma receita no formato descrito em formato-receitas.md.
+   * Lê uma receita no formato descrito em formato-receitas.txt.
    * Devolve { error } ou { recipe, ignored }, em que "ignored" são as linhas que não soube onde pôr.
    */
   function parseRecipe(text) {
@@ -287,6 +287,7 @@ const Recipes = (() => {
       el('div', { class: 'actions' }, file,
         el('button', { type: 'button', onclick: () => file.click() }, 'Escolher ficheiro'),
         el('button', { type: 'button', onclick: () => { paste.hidden = false; text.focus(); } }, 'Colar texto')),
+      el('a', { class: 'guide', href: 'formato-receitas.txt', download: 'formato-receitas.txt' }, 'Descarregar o guia do formato'),
       paste, message);
   }
 

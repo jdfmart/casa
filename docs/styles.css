@@ -182,6 +182,7 @@ textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--muted); bo
 .import, .import .paste, .restored { display: grid; gap: 12px; }
 .import .paste[hidden] { display: none; }
 .import h2 { margin: 0; }
+.import .guide { justify-self: start; padding: 6px 0; color: var(--muted); font-size: .875rem; }
 .import button:not(.primary), .import textarea, .restored button { background: var(--page); }
 .import .actions { flex-wrap: wrap; margin: 0; }
 .page .restored p { color: var(--ink); }
